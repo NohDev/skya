@@ -1,0 +1,301 @@
+/* Skya — le site.
+   Le ciel de l'app au fond, sa façon d'écrire devant : un grand mot très fin,
+   une ligne en gras, une phrase. Tout le texte est blanc plein : sur ce bleu,
+   un blanc affaibli ne se lit plus assez (même règle que dans l'app). */
+
+:root {
+  color-scheme: dark;
+  --ciel-haut: #406184;
+  --ciel-bas: #527397;
+  --soleil: #ffc861;
+  --nuit: #16233b;
+  --trait: rgba(255, 255, 255, .26);
+  --ombre: 0 26px 48px -22px rgba(5, 10, 20, .58), 0 10px 22px -12px rgba(5, 10, 20, .38);
+  --marge: clamp(22px, 6vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background-color: var(--ciel-haut);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: rgba(255, 255, 255, .5) transparent;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  font: 400 17px/1.6 system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Le ciel ne défile pas : comme dans l'app, c'est le contenu qui passe devant.
+   En haut à droite, la même lumière douce que sur l'écran principal. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  background:
+    radial-gradient(114vmin 83vmin at 88% -4%, rgba(255, 255, 255, .13), transparent 62%),
+    linear-gradient(180deg, var(--ciel-haut), var(--ciel-bas));
+}
+
+::selection { background: var(--soleil); color: var(--nuit); }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, .72);
+}
+a:hover { text-decoration-color: #fff; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+
+img { max-width: 100%; }
+
+.cadre-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(30px, 7vw, 76px) var(--marge) 40px;
+}
+
+/* ---------- L'accueil ---------- */
+
+.icone {
+  display: block;
+  width: clamp(60px, 17vw, 84px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 22.5%;
+  box-shadow: 0 18px 34px -14px rgba(5, 10, 20, .6);
+}
+
+/* Le nom, écrit comme la température de l'app : très grand, très fin. */
+.nom {
+  margin: clamp(22px, 6vw, 34px) 0 0 -0.045em;
+  font-weight: 200;
+  font-size: clamp(92px, 29vw, 176px);
+  line-height: .92;
+  letter-spacing: -0.04em;
+}
+
+.titre {
+  margin: clamp(20px, 5vw, 30px) 0 0;
+  font-weight: 700;
+  font-size: clamp(27px, 7.2vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.phrase {
+  margin: clamp(8px, 2vw, 14px) 0 0;
+  font-size: clamp(19px, 5vw, 28px);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* Un point de soleil, comme le point de lune de l'écran principal. */
+.etat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: clamp(22px, 5vw, 30px) 0 0;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.etat::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--soleil);
+}
+
+/* Le téléphone : un cadre sombre et fin, des coins concentriques à ceux de l'écran.
+   Les mesures suivent sa largeur (unités « cqw ») ; les valeurs en pixels servent
+   aux navigateurs qui ne les connaissent pas. */
+.telephone {
+  container-type: inline-size;
+  width: min(100%, 380px);
+  margin: clamp(36px, 9vw, 52px) auto 0;
+}
+.telephone .cadre {
+  padding: 6px;
+  padding: 1.64cqw;
+  border-radius: 62px;
+  border-radius: 16.5cqw;
+  background: linear-gradient(155deg, #4a4d56 0%, #1b1c21 14%, #0b0c0f 50%, #1b1c21 86%, #3b3e46 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .1),
+    0 44px 80px -26px rgba(5, 10, 20, .6),
+    0 18px 36px -14px rgba(5, 10, 20, .42);
+}
+.telephone .vitre {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1206 / 2622;
+  border-radius: 56px;
+  border-radius: 14.87cqw;
+  background: #000;
+  box-shadow: 0 0 0 2px #000;
+}
+
+/* Les écrans de l'App Store : une rangée qui glisse, comme les heures dans l'app. */
+.ecrans {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(66vw, 268px);
+  gap: 14px;
+  margin: clamp(40px, 10vw, 64px) calc(-1 * var(--marge)) 0;
+  padding: 0 var(--marge) 34px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--marge);
+  scrollbar-width: none;
+}
+.ecrans::-webkit-scrollbar { display: none; }
+.ecrans li { scroll-snap-align: start; }
+.ecrans img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  box-shadow: var(--ombre);
+}
+
+/* L'essentiel, en liste à plat : la même écriture que les détails d'une heure. */
+.faits { max-width: 30em; margin: 14px 0 0; }
+.faits div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 13px 0;
+}
+.faits div + div { border-top: 1px solid var(--trait); }
+.faits dt { flex: none; }
+.faits dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ---------- Le pied de page ---------- */
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 4.6vw, 30px);
+  margin-top: clamp(40px, 9vw, 64px);
+  padding-top: 12px;
+  border-top: 1px solid var(--trait);
+  font-size: clamp(15px, 4vw, 16px);
+  font-weight: 500;
+}
+.pied a { padding: 11px 0; text-decoration: none; }
+.pied a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.pied a[aria-current] { font-weight: 700; }
+
+/* ---------- Les pages à lire : assistance, confidentialité ---------- */
+
+.lecture { max-width: 39em; }
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+}
+.retour img {
+  width: 42px;
+  height: 42px;
+  border-radius: 22.5%;
+  box-shadow: 0 10px 20px -10px rgba(5, 10, 20, .6);
+}
+
+.lecture h1 {
+  margin: clamp(34px, 8vw, 52px) 0 0;
+  font-weight: 700;
+  font-size: clamp(33px, 8vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.lecture .chapo {
+  margin: 18px 0 0;
+  font-size: clamp(19px, 4.6vw, 22px);
+  line-height: 1.4;
+}
+
+.lecture p { margin: 0; }
+.lecture p + p { margin-top: 12px; }
+
+.lecture section {
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--trait);
+}
+.lecture section:first-of-type { margin-top: clamp(28px, 6vw, 40px); }
+
+.lecture h2 {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Une adresse longue ne doit jamais élargir la page sur un petit écran. */
+.lecture a { overflow-wrap: anywhere; }
+
+/* ---------- Écran large : les mots à gauche, le téléphone à droite ---------- */
+
+@media (min-width: 920px) {
+  .titre { font-size: clamp(34px, 3.6vw, 48px); }
+  .phrase { font-size: clamp(22px, 2.1vw, 28px); }
+  .accueil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "mots telephone"
+      "faits telephone"
+      "ecrans ecrans";
+    column-gap: clamp(48px, 8vw, 128px);
+  }
+  .mots { grid-area: mots; }
+  .telephone { grid-area: telephone; width: 100%; margin: 0; }
+  .faits { grid-area: faits; align-self: end; max-width: 30em; margin: 24px 0 0; }
+  .faits div { padding: 12px 0; }
+  .ecrans {
+    grid-area: ecrans;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    margin: 76px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .ecrans img { border-radius: 18px; }
+}
+
+/* ---------- Un seul mouvement : le téléphone monte, une fois ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .telephone { animation: monte 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes monte {
+    from { opacity: 0; transform: translateY(30px); }
+  }
+}
