@@ -282,13 +282,13 @@ img { max-width: 100%; }
   .ecrans {
     grid-area: ecrans;
     grid-auto-flow: row;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
     margin: 76px 0 0;
     padding: 0;
     overflow: visible;
   }
-  .ecrans img { border-radius: 18px; }
+  .ecrans img { border-radius: 26px; }
 }
 
 /* ---------- Un seul mouvement : le téléphone monte, une fois ---------- */
